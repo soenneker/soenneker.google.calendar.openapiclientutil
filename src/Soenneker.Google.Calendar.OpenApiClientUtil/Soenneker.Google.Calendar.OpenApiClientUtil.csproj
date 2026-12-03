@@ -46,7 +46,7 @@
 
     <ItemGroup>
         <PackageReference Include="Soenneker.Kiota.GenericAuthenticationProvider" Version="11.0.65" />
-        <PackageReference Include="Soenneker.Google.Calendar.HttpClients" Version="11.0.31" />
+        <PackageReference Include="Soenneker.Google.Calendar.HttpClients" Version="11.0.32" />
         <PackageReference Include="Soenneker.Google.Calendar.OpenApiClient" Version="11.0.8" />
         <PackageReference Include="Soenneker.Utils.AsyncSingleton" Version="11.0.908" />
     </ItemGroup>
