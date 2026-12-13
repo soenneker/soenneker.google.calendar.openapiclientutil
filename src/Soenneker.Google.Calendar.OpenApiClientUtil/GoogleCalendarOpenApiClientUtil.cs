@@ -19,13 +19,14 @@ public sealed class GoogleCalendarOpenApiClientUtil : IGoogleCalendarOpenApiClie
 
     public GoogleCalendarOpenApiClientUtil(IGoogleCalendarOpenApiHttpClient httpClientUtil, IConfiguration configuration)
     {
-        _client = new AsyncSingleton<GoogleCalendarOpenApiClient>(async token =>
+        _client = new AsyncSingleton<GoogleCalendarOpenApiClient>((httpClientUtil, configuration), static async (state, token) =>
         {
-            HttpClient httpClient = await httpClientUtil.Get(token).NoSync();
+            var (clientProvider, config) = ((IGoogleCalendarOpenApiHttpClient, IConfiguration))state;
+            HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
-            var apiKey = configuration.GetValueStrict<string>("Google:Calendar:AccessToken");
-            string authHeaderName = configuration["Calendar:AuthHeaderName"] ?? "Authorization";
-            string authHeaderValueTemplate = configuration["Calendar:AuthHeaderValueTemplate"] ?? "Bearer {token}";
+            var apiKey = config.GetStringStrict("Google:Calendar:AccessToken");
+            string authHeaderName = config["Calendar:AuthHeaderName"] ?? "Authorization";
+            string authHeaderValueTemplate = config["Calendar:AuthHeaderValueTemplate"] ?? "Bearer {token}";
             string authHeaderValue = authHeaderValueTemplate.Replace("{token}", apiKey, StringComparison.Ordinal);
 
             var requestAdapter = new HttpClientRequestAdapter(new GenericAuthenticationProvider(headerName: authHeaderName, headerValue: authHeaderValue),
